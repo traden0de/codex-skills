@@ -41,7 +41,56 @@ class InstallerTests(unittest.TestCase):
         self.run_installer("--all")
         self.assertEqual(entry.stat().st_mtime_ns, timestamp)
         self.run_installer("--all", "--check")
+        self.assertFalse((self.home / "AGENTS.md").exists())
         self.assertTrue((self.skills / "frontend-development/assets/configs/common/.editorconfig").is_file())
+
+    def test_global_agents_preview_install_and_repeat(self):
+        target = self.home / "AGENTS.md"
+        self.run_installer("--global-agents", "--dry-run")
+        self.run_installer("--global-agents", "--check", expected=1)
+        self.assertFalse(target.exists())
+
+        self.run_installer("--global-agents")
+        self.assertEqual(target.read_bytes(), (ROOT / "global/AGENTS.md").read_bytes())
+        timestamp = target.stat().st_mtime_ns
+        self.run_installer("--global-agents")
+        self.run_installer("--global-agents", "--check")
+        self.assertEqual(target.stat().st_mtime_ns, timestamp)
+        self.assertFalse(self.skills.exists())
+
+    def test_global_agents_custom_home(self):
+        other = self.home / "other"
+        selection = ("--global-agents", "--dest", str(other))
+        self.run_installer(*selection, "--dry-run")
+        self.assertFalse(other.exists())
+        self.run_installer(*selection)
+        self.run_installer(*selection, "--check")
+        self.assertTrue((other / "AGENTS.md").is_file())
+        self.assertFalse((self.home / "AGENTS.md").exists())
+
+    def test_global_agents_are_a_separate_selection(self):
+        self.run_installer("--all", "--global-agents", expected=2)
+        self.assertFalse((self.home / "AGENTS.md").exists())
+        self.assertFalse(self.skills.exists())
+
+    def test_global_agents_keep_local_instructions(self):
+        target = self.home / "AGENTS.md"
+        target.write_bytes(b"personal rules")
+        for mode in [("--dry-run",), (), ("--check",)]:
+            self.run_installer("--global-agents", *mode, expected=2)
+            self.assertEqual(target.read_bytes(), b"personal rules")
+
+    def test_global_agents_detect_active_override(self):
+        override = self.home / "AGENTS.override.md"
+        override.write_bytes(b"my override")
+        self.run_installer("--global-agents", expected=2)
+        self.assertFalse((self.home / "AGENTS.md").exists())
+        self.assertEqual(override.read_bytes(), b"my override")
+
+        override.write_bytes(b"")
+        self.run_installer("--global-agents")
+        override.write_bytes(b"new override")
+        self.run_installer("--global-agents", "--check", expected=2)
 
     def test_selection_with_dependencies_and_custom_destination(self):
         other = self.home / "custom"

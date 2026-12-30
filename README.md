@@ -2,11 +2,15 @@
 
 Библиотека из **10 скиллов** для разработки, ревью и рефакторинга. Две независимые группы можно устанавливать целиком или по отдельности. Все инструкции на русском языке.
 
-[Установка](docs/installation.md) · [Backend и 22 этапа](docs/backend/README.md) · [Frontend и 134 решения](docs/frontend/standards.md) · [Каталог зависимостей](catalog.json)
+[Установка](docs/installation.md) · [Автовыбор скиллов](global/AGENTS.md) · [Backend и 22 этапа](docs/backend/README.md) · [Frontend и 134 решения](docs/frontend/standards.md) · [Каталог зависимостей](catalog.json)
 
 ## Установить через Codex
 
-Скопируйте сообщение в Codex на нужном компьютере.
+Чтобы установить все 10 скиллов и настроить их выбор в разных проектах, отправьте Codex одно сообщение.
+
+> Установи все скиллы и глобальный AGENTS.md из https://github.com/traden0de/codex-skills. Следуй корневому AGENTS.md, проверь установку обоих компонентов. Сохрани мои локальные правила и покажи расхождения, если они есть.
+
+Если нужны только скиллы, используйте этот запрос.
 
 > Установи все скиллы из https://github.com/traden0de/codex-skills в мой пользовательский каталог Codex. Склонируй репозиторий, прочитай README.md и AGENTS.md, проверь установщик, выполни установку и проверь результат. Сохрани локальные изменения, если они есть.
 
@@ -15,6 +19,16 @@
 **Открытый доступ.** Коллекцию можно скачать [одним ZIP-файлом](https://github.com/traden0de/codex-skills/archive/refs/heads/main.zip) или клонировать по HTTPS без авторизации в GitHub.
 
 [Инструкция по установке, проверке и обновлению](docs/installation.md) · [Инструкции для Codex](AGENTS.md)
+
+## Автовыбор скиллов
+
+[Глобальный AGENTS.md](global/AGENTS.md) просит Codex определить стек по коду проекта, назвать выбранные скиллы до правок и учитывать местные соглашения. Например, для формы на React и нового эндпоинта в NestJS нужны `frontend-development` и `backend-nestjs`. При ревью этих же изменений основными станут `frontend-review` и `backend-review`.
+
+Если скиллы уже установлены, достаточно одной просьбы.
+
+> Установи только глобальный AGENTS.md из https://github.com/traden0de/codex-skills по инструкции в docs/installation.md. Проверь результат и сохрани мои локальные правила.
+
+Команда `--all` устанавливает только скиллы. Для глобальных правил есть отдельная [установка и проверка](docs/installation.md#глобальные-правила). Корневой [AGENTS.md](AGENTS.md) относится к работе с этой коллекцией и остаётся в репозитории.
 
 ## Backend
 
@@ -52,6 +66,14 @@ cd codex-skills
 python -X utf8 install.py --all --dry-run
 python -X utf8 install.py --all
 python -X utf8 install.py --all --check
+```
+
+При желании установите глобальные правила из той же папки.
+
+```sh
+python -X utf8 install.py --global-agents --dry-run
+python -X utf8 install.py --global-agents
+python -X utf8 install.py --global-agents --check
 ```
 
 В зависимости от системы команда запуска Python может называться `python3` или `py -3`. Если Python недоступен, используйте [установку без Python](docs/installation.md#без-python). Начните новый чат и проверьте скилл явным вызовом.

@@ -22,10 +22,20 @@ class CatalogTests(unittest.TestCase):
                 self.assertTrue((SKILLS / name / "agents/openai.yaml").is_file())
                 self.assertTrue(set(metadata["requires"]) <= names)
 
+    def test_global_profiles_match_catalog(self):
+        rules = (ROOT / "global/AGENTS.md").read_text(encoding="utf-8")
+        profiles = set(re.findall(r"`((?:frontend|backend)-[a-z0-9-]+)`", rules))
+        expected = {
+            name for name, metadata in CATALOG.items()
+            if metadata["group"] in {"frontend", "backend"}
+        }
+        self.assertEqual(profiles, expected)
+
     def test_references_and_dependencies(self):
         files = [
             ROOT / "README.md",
             ROOT / "AGENTS.md",
+            ROOT / "global/AGENTS.md",
             *(ROOT / "docs").rglob("*.md"),
             *SKILLS.rglob("*.md"),
         ]
