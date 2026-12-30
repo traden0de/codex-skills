@@ -1,0 +1,7 @@
+interface:
+  display_name: "Backend · Python"
+  short_description: "FastAPI, Django, DRF, Flask и фоновые задачи на Python"
+  default_prompt: "$backend-python Добавь получение заявки в существующий Python API."
+
+policy:
+  allow_implicit_invocation: true

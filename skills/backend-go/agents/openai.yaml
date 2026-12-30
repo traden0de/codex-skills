@@ -1,0 +1,7 @@
+interface:
+  display_name: "Backend · Go"
+  short_description: "HTTP-сервисы, CLI и фоновые задачи на Go"
+  default_prompt: "$backend-go Реализуй получение заявки на Go с тестом обработчика."
+
+policy:
+  allow_implicit_invocation: true

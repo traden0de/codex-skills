@@ -1,0 +1,7 @@
+interface:
+  display_name: "Backend · Рефакторинг"
+  short_description: "Рефакторинг backend с сохранением контракта и данных"
+  default_prompt: "$backend-refactoring Раздели обработчик и бизнес-логику с сохранением поведения."
+
+policy:
+  allow_implicit_invocation: true

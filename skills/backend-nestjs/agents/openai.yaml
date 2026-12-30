@@ -1,0 +1,7 @@
+interface:
+  display_name: "Backend · NestJS"
+  short_description: "Модули, DI, обработчики и контракты NestJS"
+  default_prompt: "$backend-nestjs Добавь в модуль NestJS метод чтения заявки."
+
+policy:
+  allow_implicit_invocation: true

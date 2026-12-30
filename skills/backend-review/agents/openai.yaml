@@ -1,0 +1,7 @@
+interface:
+  display_name: "Backend · Ревью"
+  short_description: "Проверка API, транзакций и фоновых задач без правок"
+  default_prompt: "$backend-review Проверь изменения сервиса и перечисли подтверждённые риски."
+
+policy:
+  allow_implicit_invocation: true

@@ -60,6 +60,32 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(custom.read_bytes(), b"local")
         self.assertFalse((self.skills / "frontend-development").exists())
 
+    def test_backend_group(self):
+        self.run_installer("--group", "backend")
+        self.run_installer("--group", "backend", "--check")
+        expected = {
+            "backend-development",
+            "backend-go",
+            "backend-nestjs",
+            "backend-express",
+            "backend-python",
+            "backend-review",
+            "backend-refactoring",
+        }
+        self.assertEqual({item.name for item in self.skills.iterdir()}, expected)
+
+    def test_existing_frontend_and_combined_selection(self):
+        self.run_installer("--group", "frontend")
+        entry = self.skills / "frontend-review" / "SKILL.md"
+        timestamp = entry.stat().st_mtime_ns
+        self.run_installer("--skill", "backend-go", "backend-review")
+        self.assertTrue((self.skills / "backend-development/references/map.md").is_file())
+        self.assertFalse((self.skills / "backend-python").exists())
+        self.assertEqual(len(list(self.skills.iterdir())), 6)
+        self.run_installer("--all")
+        self.run_installer("--all", "--check")
+        self.assertEqual(entry.stat().st_mtime_ns, timestamp)
+
     def test_unknown_selection_is_rejected(self):
         self.run_installer("--skill", "../other", expected=2)
         self.run_installer("--group", "missing", expected=2)

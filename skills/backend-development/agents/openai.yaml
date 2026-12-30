@@ -1,0 +1,7 @@
+interface:
+  display_name: "Backend · Разработка"
+  short_description: "Архитектура, API, данные и эксплуатация backend-сервисов"
+  default_prompt: "$backend-development Спроектируй и реализуй сервис заявок с проверкой контракта."
+
+policy:
+  allow_implicit_invocation: true

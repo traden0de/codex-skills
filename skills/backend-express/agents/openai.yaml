@@ -1,0 +1,7 @@
+interface:
+  display_name: "Backend · Express"
+  short_description: "Маршруты, middleware и обработка ошибок Express"
+  default_prompt: "$backend-express Реализуй маршрут Express с валидацией входных данных."
+
+policy:
+  allow_implicit_invocation: true

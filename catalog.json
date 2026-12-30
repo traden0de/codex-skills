@@ -10,5 +10,33 @@
     "frontend-refactoring": {
         "group": "frontend",
         "requires": ["frontend-development"]
+    },
+    "backend-development": {
+        "group": "backend",
+        "requires": []
+    },
+    "backend-go": {
+        "group": "backend",
+        "requires": ["backend-development"]
+    },
+    "backend-nestjs": {
+        "group": "backend",
+        "requires": ["backend-development"]
+    },
+    "backend-express": {
+        "group": "backend",
+        "requires": ["backend-development"]
+    },
+    "backend-python": {
+        "group": "backend",
+        "requires": ["backend-development"]
+    },
+    "backend-review": {
+        "group": "backend",
+        "requires": ["backend-development"]
+    },
+    "backend-refactoring": {
+        "group": "backend",
+        "requires": ["backend-development"]
     }
 }
