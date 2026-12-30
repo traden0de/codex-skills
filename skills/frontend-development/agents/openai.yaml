@@ -1,0 +1,7 @@
+interface:
+  display_name: "Frontend · Разработка"
+  short_description: "Создание и доработка интерфейсов по стандартам проекта"
+  default_prompt: "Используй $frontend-development для разработки интерфейса по моим стандартам."
+
+policy:
+  allow_implicit_invocation: true

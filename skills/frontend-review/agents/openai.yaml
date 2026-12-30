@@ -1,0 +1,7 @@
+interface:
+  display_name: "Frontend · Ревью"
+  short_description: "Проверка frontend-кода с приоритетами и примерами"
+  default_prompt: "Используй $frontend-review для проверки текущих изменений без правки файлов."
+
+policy:
+  allow_implicit_invocation: true

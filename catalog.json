@@ -1,0 +1,14 @@
+{
+    "frontend-development": {
+        "group": "frontend",
+        "requires": []
+    },
+    "frontend-review": {
+        "group": "frontend",
+        "requires": ["frontend-development"]
+    },
+    "frontend-refactoring": {
+        "group": "frontend",
+        "requires": ["frontend-development"]
+    }
+}

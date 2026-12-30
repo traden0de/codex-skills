@@ -1,0 +1,7 @@
+interface:
+  display_name: "Frontend · Рефакторинг"
+  short_description: "Форматирование и рефакторинг с сохранением поведения"
+  default_prompt: "Используй $frontend-refactoring для улучшения читаемости без изменения поведения."
+
+policy:
+  allow_implicit_invocation: true
